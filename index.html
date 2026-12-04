@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Transcodifica Sanitaria ICD-9-CM → ICD-10-IM / CIPI</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- INTESTAZIONE PRINCIPALE -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <!-- Icona croce medica SVG inline (zero dipendenze esterne) -->
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M11 2a2 2 0 0 0-2 2v5H4a2 2 0 0 0-2 2v2c0 1.1.9 2 2 2h5v5c0 1.1.9 2 2 2h2a2 2 0 0 0 2-2v-5h5a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2h-5V4a2 2 0 0 0-2-2h-2z"/>
+          </svg>
+        </div>
+        <div>
+          <h1>Supporto Transcodifica Clinica</h1>
+          <p class="subtitle">Passaggio da ICD-9-CM ai nuovi standard ICD-10-IM e CIPI (v.2025 Delta 1.0)</p>
+        </div>
+      </div>
+      <div class="version-pill" title="Periodo di validità ministeriale">
+        Validità: <strong>01/01/2027 – 31/12/2028</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <!-- SELETTORE AMBITO (DIAGNOSI vs PROCEDURE) -->
+    <section class="controls-card" aria-label="Controlli di ricerca">
+      <div class="tabs-row">
+        <div class="ambito-tabs" role="tablist" aria-label="Ambito clinico">
+          <button
+            type="button"
+            id="tab-diagnosi"
+            class="tab-btn active"
+            role="tab"
+            aria-selected="true"
+            data-ambito="diagnosi"
+          >
+            <span class="tab-title">🩺 Diagnosi</span>
+            <span class="tab-sub">ICD-9-CM ↔ ICD-10-IM</span>
+          </button>
+
+          <button
+            type="button"
+            id="tab-procedure"
+            class="tab-btn"
+            role="tab"
+            aria-selected="false"
+            data-ambito="procedure"
+          >
+            <span class="tab-title">🛠️ Procedure e Interventi</span>
+            <span class="tab-sub">ICD-9-CM ↔ CIPI</span>
+          </button>
+        </div>
+
+        <!-- PULSANTE INVERSIONE DIREZIONE (DIRETTA / INVERSA) -->
+        <button
+          type="button"
+          id="btn-inverti"
+          class="direction-btn"
+          title="Inverti la direzione di ricerca tra vecchio e nuovo standard"
+        >
+          <span id="label-sorgente" class="dir-badge src">ICD-9-CM</span>
+          <span class="dir-arrow" aria-hidden="true">➔</span>
+          <span id="label-destinazione" class="dir-badge dst">ICD-10-IM</span>
+          <span class="dir-swap-hint">⇄ Inverti</span>
+        </button>
+      </div>
+
+      <!-- BARRA DI RICERCA -->
+      <div class="search-box-wrapper">
+        <div class="search-input-group">
+          <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="input-ricerca"
+            class="search-input"
+            placeholder="Cerca per codice ICD-9 (es. 401.9 o 4019) oppure per parole nella descrizione..."
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <button type="button" id="btn-pulisci" class="clear-btn hidden" title="Cancella ricerca" aria-label="Cancella ricerca">
+            ✕
+          </button>
+        </div>
+
+        <div class="search-options-row">
+          <label class="checkbox-label">
+            <input type="checkbox" id="chk-cerca-target" />
+            <span>Cerca anche nelle descrizioni dei codici di destinazione</span>
+          </label>
+          <span id="stats-info" class="stats-info">Caricamento archivio in corso...</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- AREA MESSAGGI / STATO / RISULTATI -->
+    <section id="area-risultati" aria-live="polite">
+      <!-- Popolata dinamicamente da app.js -->
+    </section>
+  </main>
+
+  <!-- FOOTER CON ATTRIBUZIONE OBBLIGATORIA LICENZA CC BY-NC-ND 4.0 -->
+  <footer class="footer">
+    <div class="container">
+      <p>
+        <strong>Fonti dati ufficiali (Licenza CC BY-NC-ND 4.0):</strong><br />
+        Ministero della Salute — <em>Tabelle di transcodifica generale e speciale ICD-9-CM / ICD-10-IM, Versione 2025 (Delta 1.0 - 1° dicembre 2026)</em>.<br />
+        Ministero della Salute — <em>Tabelle di transcodifica generale e speciale ICD-9-CM / CIPI, Versione 2025 (Delta 1.0 - 1° dicembre 2026)</em>.
+      </p>
+      <p class="footer-note">
+        Strumento di supporto alla consultazione clinica. Verificare sempre l'appropriatezza del codice rispetto alla documentazione sanitaria e alle regole vigenti di compilazione SDO.
+      </p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
